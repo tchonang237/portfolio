@@ -1,0 +1,939 @@
+/* =========================================================
+   PORTFOLIO CHRISTOPH TCHONANG · style.css
+   Étape 4 : style de base (couleurs, polices, menu, accueil, boutons)
+   ========================================================= */
+
+/* ---------- 1. Variables : la « palette » du site ----------
+   On les déclare une seule fois ici, puis on les réutilise partout
+   avec var(--nom). Pour changer la couleur verte du site entier,
+   il suffit de modifier --accent. */
+:root {
+  --bg: #07090D;          /* fond principal, presque noir */
+  --bg-2: #0C1117;        /* fond des cartes */
+  --line: #1F2A33;        /* bordures discrètes */
+  --text: #E8EEF2;        /* texte principal */
+  --muted: #8A97A3;       /* texte secondaire */
+  --soft: #B7C2CC;        /* texte un peu moins discret */
+  --accent: #00E5A0;      /* vert « robot » */
+  --accent-2: #FF6B2C;    /* orange « alerte » */
+
+  --font-title: 'Space Grotesk', sans-serif;
+  --font-text: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius: 20px;
+  --max: 1280px;          /* largeur max du contenu */
+}
+
+/* ---------- 2. Remise à zéro ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }   /* défilement doux quand on clique dans le menu */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--accent); }
+a:hover { color: #7CFFD0; }
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  line-height: 1.05;
+  margin: 0;
+}
+h2 { font-size: clamp(36px, 4.4vw, 60px); letter-spacing: -1px; margin-bottom: 48px; }
+h3 { font-size: 26px; }
+p  { margin: 0; }
+
+/* ---------- 3. Petits éléments réutilisables ---------- */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.kicker {                       /* le petit label « 01 // PROJETS » */
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.kicker--grey { color: #5F6E7A; }
+
+.muted { color: var(--muted); }
+
+.led {                          /* voyant rond */
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.led--orange { background: var(--accent-2); }
+
+.caret { color: var(--accent); }
+
+/* ---------- 4. Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 17px;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 0 0 4px rgba(0, 229, 160, .18); }
+
+.btn--primary { background: var(--accent); color: #04140E; }
+.btn--primary:hover { color: #04140E; }
+
+.btn--ghost { border: 1.5px solid #2B3743; color: var(--text); background: rgba(7, 9, 13, .6); }
+.btn--ghost:hover { color: var(--text); }
+
+.btn--big { min-height: 60px; padding: 0 36px; font-size: 19px; }
+
+/* ---------- 5. Menu ---------- */
+.nav {
+  position: relative;
+  z-index: 10;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.nav__logo:hover { color: var(--accent); }
+
+.gear {                         /* engrenage du logo, dessiné en CSS */
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 5px dotted var(--accent);
+  box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 9px var(--accent);
+}
+
+.nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+.nav__links a { color: var(--soft); text-decoration: none; }
+.nav__links a:hover { color: var(--accent); }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+}
+
+/* ---------- 6. Accueil (hero) ---------- */
+.hero {
+  position: relative;
+  min-height: 780px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* La grille de fond : deux dégradés d'une ligne de 1 px, répétés tous les 64 px */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#0F151B 1px, transparent 1px),
+    linear-gradient(90deg, #0F151B 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.hero__canvas {                 /* le bras 3D viendra ici (étape 8) */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__shade {                  /* assombrit la gauche pour que le texte reste lisible */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(7,9,13,.94) 0%, rgba(7,9,13,.7) 34%, rgba(7,9,13,0) 60%),
+    linear-gradient(rgba(7,9,13,0) 80%, var(--bg) 100%);
+}
+
+.hero__content {
+  position: relative;           /* passe au-dessus du canvas */
+  z-index: 2;
+  width: 100%;
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+.hero__content > * { max-width: 600px; }
+.hero__content > * + * { margin-top: 28px; }
+
+.hero__title {
+  font-size: clamp(48px, 6.4vw, 92px);
+  line-height: .98;
+  letter-spacing: -2px;
+}
+
+.hero__text { font-size: 20px; line-height: 1.55; color: var(--soft); }
+
+.hero__buttons { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.hud {                          /* petit panneau d'infos en bas à droite */
+  position: absolute;
+  right: 32px;
+  bottom: 40px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(7, 9, 13, .7);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.hud__on { color: var(--accent); }
+
+.reticle { display: none; }     /* on l'activera à l'étape 7 */
+/* =========================================================
+   Étape 5 : mise en forme des sections
+   → à COLLER À LA FIN de style.css (sans rien effacer)
+   ========================================================= */
+
+/* ---------- 7. Bandeau défilant ---------- */
+.marquee {
+  overflow: hidden;
+  padding: 22px 0;
+  border-top: 1px solid #141C24;
+  border-bottom: 1px solid #141C24;
+  background: #0A0E13;
+}
+.marquee__track {
+  display: flex;
+  gap: 48px;
+  width: max-content;            /* la piste fait la largeur de tout son contenu */
+  white-space: nowrap;
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 500;
+  color: #5F6E7A;
+}
+.marquee__track i { font-style: normal; color: var(--accent); }
+.marquee__track i:nth-of-type(even) { color: var(--accent-2); }
+
+/* ---------- 8. Sections (structure commune) ---------- */
+.section { padding-top: 110px; padding-bottom: 30px; }
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+.section__head h2 { margin-bottom: 0; }
+.section__head .muted { max-width: 380px; }
+
+/* Grille auto : autant de colonnes de 320 px min que possible */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+/* ---------- 9. Cartes projets ---------- */
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s;
+}
+.card:hover { transform: translateY(-10px); border-color: var(--accent); }
+
+.card--featured {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  border-radius: 24px;
+}
+
+.card__media {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 520px;
+  min-height: 460px;
+}
+.card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* remplit le cadre sans déformer la photo */
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+.card:hover .card__media img { transform: scale(1.06); }
+
+.card__media--small { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+
+.badge {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #04140E;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Ligne de scan (elle bougera à l'étape 6) */
+.scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 9%;
+  background: linear-gradient(transparent, rgba(0, 229, 160, .35));
+  border-bottom: 2px solid var(--accent);
+  pointer-events: none;
+}
+.scan--orange {
+  background: linear-gradient(transparent, rgba(255, 107, 44, .35));
+  border-bottom-color: var(--accent-2);
+}
+
+.card__body {
+  flex: 1 1 400px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.card--featured .card__body { padding: 44px; }
+.card--featured h3 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
+.card__body p { color: var(--muted); }
+.card--featured .card__body p { color: var(--soft); }
+
+.card__tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-2) !important;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.chip {
+  padding: 6px 12px;
+  border: 1px solid #2B3743;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--soft);
+}
+.chip--accent { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- 10. Méthode ---------- */
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+.steps__line {                  /* la ligne pointillée qui relie les étapes */
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 24px);
+}
+.step { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.step p { color: var(--muted); }
+.step__dot {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  display: grid;
+  place-items: center;           /* centre le numéro */
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.step__dot--orange { border-color: var(--accent-2); color: var(--accent-2); }
+
+/* ---------- 11. À propos ---------- */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+}
+.about__text { flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px; }
+.about__text h2 { margin-bottom: 0; }
+.about__text > p:not(.kicker) { color: var(--soft); font-size: 18px; line-height: 1.7; }
+.about__text .kicker { margin-bottom: 0; }
+
+.id-card { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 12px; }
+.id-card__photo {
+  position: relative;
+  width: 220px;
+  height: 280px;
+  flex: none;
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  overflow: hidden;
+  outline: 1.5px dashed rgba(0, 229, 160, .5);
+  outline-offset: 12px;          /* le cadre pointillé autour de la photo */
+}
+.id-card__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.id-card__ok {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(7, 9, 13, .8);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+.id-card__name { font-family: var(--font-title); font-size: 28px; font-weight: 700; }
+.id-card__role { font-family: var(--font-mono); font-size: 13px; color: var(--accent); letter-spacing: 1px; }
+
+.terminal {
+  position: relative;
+  flex: 1 1 420px;
+  overflow: hidden;
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg-2);
+  font-family: var(--font-mono);
+}
+.terminal__cmd { font-size: 13px; color: #5F6E7A; margin-bottom: 24px; }
+.terminal__list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.terminal__list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid #1A232C;
+}
+.terminal__list li:last-child { border-bottom: 0; }
+.terminal__list .led { width: 10px; height: 10px; }
+.terminal__status { margin-top: 20px; font-size: 13px; color: var(--accent); }
+
+.gears { position: absolute; right: -30px; top: -30px; width: 200px; height: 200px; opacity: .5; }
+.gears__big, .gears__small { position: absolute; border-radius: 50%; }
+.gears__big {                   /* un engrenage = bordure en pointillés épais */
+  left: 0; top: 0; width: 120px; height: 120px;
+  border: 14px dotted var(--accent);
+}
+.gears__small {
+  left: 100px; top: 90px; width: 70px; height: 70px;
+  border: 10px dotted var(--accent-2);
+}
+
+/* ---------- 12. Galerie ---------- */
+.photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+.photo:hover img { transform: scale(1.06); }
+.photo figcaption {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(7, 9, 13, .8);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* ---------- 13. Certifications ---------- */
+.certs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.cert {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform .35s, border-color .35s;
+}
+.cert:hover { transform: translateY(-8px); border-color: var(--accent); }
+.cert h3 { font-size: 22px; line-height: 1.2; }
+.cert a { font-family: var(--font-mono); font-size: 13px; }
+
+.cert__badge {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0F2A22;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: 700;
+}
+.cert__badge--orange { background: #2A160D; border-color: var(--accent-2); color: var(--accent-2); }
+
+/* ---------- 14. Contact & pied de page ---------- */
+.contact {
+  padding-top: 130px;
+  padding-bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+.contact .kicker { margin-bottom: 0; }
+.contact__title { font-size: clamp(40px, 5.6vw, 80px); line-height: 1; letter-spacing: -2px; max-width: 900px; margin-bottom: 0; }
+.contact__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; font-family: var(--font-mono); font-size: 15px; }
+.contact__links a { color: var(--soft); }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+  border-top: 1px solid #141C24;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #5F6E7A;
+}
+
+/* ---------- 15. Téléphone (écrans de moins de 700 px) ---------- */
+@media (max-width: 700px) {
+  .container, .nav { padding-left: 20px; padding-right: 20px; }
+  .nav__links { gap: 14px; font-size: 13px; }
+  .hero { min-height: 680px; }
+  .hud { display: none; }
+  .section { padding-top: 80px; }
+  .card__media { min-height: 280px; flex-basis: 100%; }
+  .card__body, .card--featured .card__body { padding: 24px; }
+  .grid { grid-template-columns: 1fr; }
+  .steps__line { display: none; }
+}
+/* =========================================================
+   Étape 6 : animations CSS
+   → à COLLER À LA FIN de style.css (sans rien effacer)
+   ========================================================= */
+
+/* ---------- 16. Les « recettes » de mouvement (@keyframes) ---------- */
+@keyframes blink   { 50% { opacity: .15; } }                                  /* clignote */
+@keyframes spin    { to { transform: rotate(360deg); } }                      /* tourne */
+@keyframes spinr   { to { transform: rotate(-360deg); } }                     /* tourne à l'envers */
+@keyframes marquee { to { transform: translateX(-50%); } }                    /* défile de la moitié */
+@keyframes scan    { from { transform: translateY(-100%); } to { transform: translateY(1100%); } }
+@keyframes gridmove{ to { background-position: 0 64px, 64px 0; } }           /* grille qui avance */
+@keyframes dash    { to { background-position: 48px 0; } }                    /* pointillés qui avancent */
+@keyframes pulse   { from { transform: scale(.8); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
+@keyframes shine   { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(300%); } }
+@keyframes boot    { from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+                     to   { opacity: 1; transform: none; filter: none; } }
+
+/* ---------- 17. On applique les recettes ---------- */
+
+/* Voyants et curseurs qui clignotent */
+.led   { animation: blink 1.4s steps(2) infinite; }
+.caret { animation: blink 1s steps(2) infinite; }
+.terminal__list li:nth-child(2) .led { animation-duration: 1.1s; }
+.terminal__list li:nth-child(3) .led { animation-duration: .9s; }
+.terminal__list li:nth-child(4) .led { animation-duration: 1.7s; }
+
+/* Engrenages */
+.gear        { animation: spin 8s linear infinite; }
+.gears__big  { animation: spin 10s linear infinite; }
+.gears__small{ animation: spinr 6.6s linear infinite; }
+
+/* Grille de fond de l'accueil */
+.hero__grid { animation: gridmove 4s linear infinite; }
+
+/* Entrée de l'accueil, élément par élément (delay = décalage) */
+.hero__content > * { animation: boot .9s both; }
+.hero__content > :nth-child(1) { animation-delay: .1s; }
+.hero__content > :nth-child(2) { animation-delay: .3s; }
+.hero__content > :nth-child(3) { animation-delay: .55s; }
+.hero__content > :nth-child(4) { animation-delay: .8s; }
+.hud { animation: boot 1s 1.1s both; }
+
+/* Bandeau : la piste contient 2 fois le même texte,
+   on la décale de 50 % puis on recommence → boucle invisible */
+.marquee__track { animation: marquee 28s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+
+/* Lignes de scan sur les photos, décalées pour ne pas être synchronisées */
+.scan { animation: scan 3.4s linear infinite; }
+.grid .card:nth-child(2) .scan { animation-delay: 1.2s; }
+.id-card .scan { animation-duration: 3.8s; animation-delay: .6s; }
+
+/* Ligne de la méthode qui avance */
+.steps__line { animation: dash 1.2s linear infinite; }
+
+/* Onde qui part de chaque numéro d'étape */
+.step__dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: pulse 2.4s ease-out infinite;
+}
+.step:nth-child(3) .step__dot::after { animation-delay: .6s; }
+.step:nth-child(4) .step__dot::after { animation-delay: 1.2s; }
+.step:nth-child(5) .step__dot::after { animation-delay: 1.8s; }
+
+/* Certifications : anneau pointillé qui tourne + reflet qui balaie la carte */
+.cert__badge::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 2px dashed currentColor;
+  animation: spin 9s linear infinite;
+}
+.cert::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(0, 229, 160, .10), transparent);
+  animation: shine 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.cert:nth-child(2)::after { animation-delay: 1.1s; }
+.cert:nth-child(3)::after { animation-delay: 2.2s; }
+.cert:nth-child(4)::after { animation-delay: 3.3s; }
+
+/* ---------- 18. Respect des préférences d'accessibilité ----------
+   Si la personne a demandé « moins d'animations » dans son système,
+   on coupe tout (certaines personnes ont le mal des transports à l'écran). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================================================
+   Certifications avec miniature + lien « Vérifier »
+   → à COLLER À LA FIN de style.css
+   (ces règles remplacent automatiquement les anciennes,
+   car en CSS c'est la dernière règle écrite qui gagne)
+   ========================================================= */
+
+.certs { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+.cert { padding: 18px 18px 22px; gap: 12px; }
+
+/* Miniature du certificat, cliquable pour l'ouvrir en grand */
+.cert__thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;               /* fond blanc derrière les badges transparents */
+}
+.cert__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;            /* on voit TOUT le certificat, sans le couper */
+  padding: 8px;
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+.cert:hover .cert__thumb img { transform: scale(1.05); }
+
+/* Badge plus petit, aligné avec l'étiquette */
+.cert__top { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+.cert__top .card__tag { margin: 0; }
+.cert__badge { width: 44px; height: 44px; font-size: 18px; flex: none; }
+.cert__badge::before { inset: -7px; }
+
+.cert h3 { font-size: 20px; }
+.cert .muted { font-size: 15px; line-height: 1.5; }
+
+.cert__code { font-family: var(--font-mono); font-size: 12px; color: #5F6E7A; }
+
+/* Les deux liens en bas de carte */
+.cert__links {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;               /* colle les liens en bas, même si les textes ont des longueurs différentes */
+  padding-top: 6px;
+}
+.cert__links a {
+  flex: 1;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid #2B3743;
+  color: var(--soft);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.cert__links a:hover { border-color: var(--accent); color: var(--accent); }
+
+.cert__links .cert__verify { background: var(--accent); border-color: var(--accent); color: #04140E; font-weight: 600; }
+.cert__links .cert__verify:hover { background: #7CFFD0; color: #04140E; }
+
+/* Le reflet animé : un décalage différent par carte (jusqu'à 9) */
+.cert:nth-child(5)::after { animation-delay: .5s; }
+.cert:nth-child(6)::after { animation-delay: 1.6s; }
+.cert:nth-child(7)::after { animation-delay: 2.7s; }
+.cert:nth-child(8)::after { animation-delay: 3.8s; }
+.cert:nth-child(9)::after { animation-delay: .9s; }
+/* =========================================================
+   Parcours académique : frise chronologique animée
+   → à COLLER À LA FIN de style.css
+   ========================================================= */
+
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* La ligne verticale au centre */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--line);
+}
+
+/* Le « signal » lumineux qui descend le long de la ligne */
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 140px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: linear-gradient(transparent, var(--accent));
+  box-shadow: 0 0 16px var(--accent);
+  animation: signal 3.5s linear infinite;
+}
+@keyframes signal {
+  from { top: -140px; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  to   { top: 100%; opacity: 0; }
+}
+
+/* Chaque étape : moitié gauche ou moitié droite, en alternance */
+.tl {
+  position: relative;
+  width: 50%;
+  padding: 0 56px 48px 0;
+}
+.tl:nth-child(even) {
+  margin-left: 50%;
+  padding: 0 0 48px 56px;
+}
+
+/* Le rond avec l'icône, posé sur la ligne */
+.tl__node {
+  position: absolute;
+  top: 18px;
+  right: -26px;
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+.tl:nth-child(even) .tl__node { right: auto; left: -26px; }
+.tl__node--orange { border-color: var(--accent-2); color: var(--accent-2); }
+
+.tl__node svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Onde qui part du rond (même effet que la section Méthode) */
+.tl__node::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: pulse 2.6s ease-out infinite;
+}
+.tl:nth-child(2) .tl__node::after { animation-delay: .65s; }
+.tl:nth-child(3) .tl__node::after { animation-delay: 1.3s; }
+.tl:nth-child(4) .tl__node::after { animation-delay: 1.95s; }
+
+/* La carte de texte */
+.tl__card {
+  position: relative;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s;
+}
+.tl__card:hover { transform: translateY(-6px); border-color: var(--accent); }
+.tl__card h3 { font-size: 22px; line-height: 1.25; }
+
+.tl__date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+.tl__school { color: var(--soft); font-weight: 500; }
+.tl__card .muted { font-size: 15px; line-height: 1.6; }
+
+/* Téléphone : une seule colonne, la ligne passe à gauche */
+@media (max-width: 800px) {
+  .timeline::before, .timeline::after { left: 26px; }
+  .tl, .tl:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 36px 76px;
+  }
+  .tl__node, .tl:nth-child(even) .tl__node { left: 0; right: auto; }
+}
+/* ---------- Viseur (étape 7) ---------- */
+.reticle {
+  display: block;               /* remplace le display:none de l'étape 4 */
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;      /* centre le viseur sur la souris */
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;         /* la souris « passe à travers » */
+  opacity: 0;
+  transition: opacity .3s;
+}
+.reticle.is-on { opacity: 1; }
+
+/* La croix du viseur, dessinée avec ::before et ::after */
+.reticle::before, .reticle::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+}
+.reticle::before { left: 50%; top: -14px; bottom: -14px; width: 1px; }
+.reticle::after  { top: 50%; left: -14px; right: -14px; height: 1px; }
+
+.reticle__label {
+  position: absolute;
+  left: 64px;
+  top: 4px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.hero { cursor: crosshair; }

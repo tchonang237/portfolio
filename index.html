@@ -1,18 +1,401 @@
 <!DOCTYPE html>
-<html lang="">
-  <head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text x='50%' y='65%' font-family='sans-serif' font-size='60' font-weight='900' fill='white' text-anchor='middle'>T</text></svg>">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="gn-DB9A7SCQ1v1U8-r4O1GbJmXnaF0udy_MYO-GEDpU" />
-    <title>Portfolio de Tchonang Ngangoum Christoph Peclard, ingénieur des travaux informatiques option systèmes et réseaux (IAI) et étudiant en robotique à Polytech Dijon. Projets IoT, cloud et réseaux.</title>
-    
-    <meta name="description" content="Découvrez le portfolio de Tchonang Ngangoum Christoph Peclard, étudiant en Systèmes et Réseaux et futur ingénieur en Robotique. Projets IoT, Cloud et architectures réseaux." />
-    
-    <meta name="keywords" content="Tchonang Ngangoum Christoph Peclard, Tchonang Christoph, portfolio, ingénieur robotique, systèmes et réseaux, IAI, tchonang Polytech Dijon" />
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christoph Tchonang · Portfolio robotique</title>
+  <meta name="description" content="Portfolio de Christoph Tchonang, élève ingénieur en robotique à Polytech Dijon.">
+
+  <!-- Polices Google : Space Grotesk (titres), Inter (texte), JetBrains Mono (style « machine ») -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ MENU ============ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo">
+      <span class="gear" aria-hidden="true"></span>
+      Christoph Tchonang
+    </a>
+    <nav class="nav__links" aria-label="Menu principal">
+      <a href="#projets">01 · Projets</a>
+      <a href="#methode">02 · Méthode</a>
+      <a href="#apropos">03 · À propos</a>
+      <a href="#certifs">04 · Certifications</a>
+      <a href="#contact">05 · Contact</a>
+      <span class="status"><span class="led"></span>EN LIGNE</span>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ ACCUEIL (HERO) ============ -->
+    <section id="top" class="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <canvas id="robot" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="reticle" aria-hidden="true"><span class="reticle__label">X 0 · Y 0</span></div>
+
+      <div class="container hero__content">
+        <p class="kicker">// INITIALISATION · CHRISTOPH TCHONANG</p>
+        <h1 class="hero__title">Je donne du mouvement aux idées<span class="caret">_</span></h1>
+        <p class="hero__text">Élève ingénieur en robotique à Polytech Dijon : robots industriels, cobots, conception mécatronique et impression 3D.</p>
+        <div class="hero__buttons">
+          <a href="#projets" class="btn btn--primary">Voir mes projets</a>
+          <a href="#contact" class="btn btn--ghost">Me contacter</a>
+        </div>
+      </div>
+
+      <div class="hud" aria-hidden="true">
+        <span class="hud__on"><span class="led"></span> SIMULATION 3D · BRAS 6 AXES</span>
+        <span>CYCLE · PICK &amp; PLACE EN BOUCLE</span>
+        <span>CAMÉRA · BOUGEZ LA SOURIS</span>
+      </div>
+    </section>
+
+    <!-- ============ BANDEAU DÉFILANT ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Robotique industrielle</span><i>✦</i><span>Cobotique</span><i>✦</i><span>Mécatronique</span><i>✦</i><span>Vision par ordinateur</span><i>✦</i><span>Impression 3D</span><i>✦</i><span>Automatique</span><i>✦</i>
+        <!-- même contenu une 2e fois : c'est ce qui rend la boucle continue -->
+        <span>Robotique industrielle</span><i>✦</i><span>Cobotique</span><i>✦</i><span>Mécatronique</span><i>✦</i><span>Vision par ordinateur</span><i>✦</i><span>Impression 3D</span><i>✦</i><span>Automatique</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ PROJETS ============ -->
+    <section id="projets" class="section container">
+      <div class="section__head reveal">
+        <div>
+          <p class="kicker">01 // PROJETS</p>
+          <h2>Des robots, du code, des prototypes.</h2>
+        </div>
+        <p class="muted">Réalisés sur le plateau robotique de Polytech Dijon, seul ou avec mes camarades.</p>
+      </div>
+
+      <!-- Projet phare -->
+      <article class="card card--featured reveal">
+        <div class="card__media">
+          <img src="images/fanuc.jpg" alt="Cellule robotisée avec un bras FANUC ER-4iA, un plateau de macarons et une boîte">
+          <span class="scan" aria-hidden="true"></span>
+          <span class="badge">PROJET PHARE</span>
+        </div>
+        <div class="card__body">
+          <p class="card__tag">PROJET_01 · RÉALISÉ PAR MOI</p>
+          <h3>Cellule pick &amp; place avec un robot FANUC</h3>
+          <p>J'ai programmé un robot industriel FANUC ER-4iA pour saisir des macarons sur un plateau et les déposer automatiquement dans leur boîte, à l'intérieur d'une cellule robotisée sécurisée.</p>
+          <ul class="chips">
+            <li class="chip chip--accent">FANUC ER-4iA</li>
+            <li class="chip">Pick &amp; place</li>
+            <li class="chip">Cellule robotisée</li>
+            <li class="chip">Robotique industrielle</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Autres projets -->
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card__media card__media--small">
+            <img src="images/impression3d.jpg" alt="Plateau d'imprimante 3D avec des pièces noires imprimées">
+            <span class="scan scan--orange" aria-hidden="true"></span>
+          </div>
+          <div class="card__body">
+            <p class="card__tag">PROJET_02 · EN ÉQUIPE</p>
+            <h3>Pièces conçues et imprimées en 3D</h3>
+            <p>Conception puis impression 3D de pièces sur une Bambu Lab : supports, entretoises et pièces en treillis allégées.</p>
+            <ul class="chips"><li class="chip">CAO</li><li class="chip">Impression 3D</li><li class="chip">Prototypage</li></ul>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__media card__media--small">
+            <img src="images/niryo.jpg" alt="Cobots Niryo Ned2, convoyeurs et pièces de couleur à trier">
+            <span class="scan" aria-hidden="true"></span>
+          </div>
+          <div class="card__body">
+            <p class="card__tag">PROJET_03 · EN ÉQUIPE</p>
+            <h3>Cobots Niryo Ned2 &amp; convoyeur</h3>
+            <p>Programmation de cobots Niryo Ned2 reliés à un convoyeur, pour trier des pièces par couleur et par forme.</p>
+            <ul class="chips"><li class="chip">Niryo Ned2</li><li class="chip">Convoyeur</li><li class="chip">Tri automatique</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ MÉTHODE ============ -->
+    <section id="methode" class="section container">
+      <p class="kicker reveal">02 // MÉTHODE</p>
+      <h2 class="reveal">Percevoir, planifier, agir. En boucle.</h2>
+      <div class="steps">
+        <div class="steps__line" aria-hidden="true"></div>
+        <div class="step reveal"><div class="step__dot">01</div><h3>Percevoir</h3><p>Capteurs, vision, mesures : comprendre l'environnement avant de bouger.</p></div>
+        <div class="step reveal"><div class="step__dot">02</div><h3>Planifier</h3><p>Modéliser, calculer les trajectoires, choisir la bonne stratégie.</p></div>
+        <div class="step reveal"><div class="step__dot step__dot--orange">03</div><h3>Agir</h3><p>Commander les actionneurs, avec précision et en sécurité.</p></div>
+        <div class="step reveal"><div class="step__dot step__dot--orange">04</div><h3>Itérer</h3><p>Tester, mesurer, corriger. Puis recommencer, en mieux.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ À PROPOS ============ -->
+    <section id="apropos" class="section container about">
+      <div class="about__text reveal">
+        <p class="kicker">03 // À PROPOS</p>
+        <h2>Moitié mécanique, moitié code.</h2>
+        <p>Passionné par la ROBOTIQUE, l'interconnexion des systèmes, le développement IoT et l'administration réseau. J'aime concevoir des solutions intelligentes qui lient le code au monde physique.</p>
+        <div class="id-card">
+          <div class="id-card__photo">
+            <img src="images/portrait.jpg" alt="Portrait de Christoph Tchonang">
+            <span class="scan" aria-hidden="true"></span>
+            <span class="id-card__ok">ID VÉRIFIÉ ✓</span>
+          </div>
+          <div>
+            <p class="id-card__name">Christoph Tchonang</p>
+            <p class="id-card__role">ÉLÈVE INGÉNIEUR · ROBOTIQUE</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal reveal">
+        <div class="gears" aria-hidden="true"><span class="gears__big"></span><span class="gears__small"></span></div>
+        <p class="terminal__cmd">&gt; diagnostic --domaines</p>
+        <ul class="terminal__list">
+          <li><span class="led"></span>Robotique &amp; cobotique</li>
+          <li><span class="led"></span>Mécatronique &amp; CAO</li>
+          <li><span class="led led--orange"></span>Vision par ordinateur</li>
+          <li><span class="led"></span>Programmation embarquée</li>
+          <li><span class="led led--orange"></span>Automatique &amp; contrôle</li>
+        </ul>
+        <p class="terminal__status">&gt; statut : prêt pour de nouveaux projets<span class="caret">▮</span></p>
+      </div>
+    </section>
+
+    <!-- ============ GALERIE ============ -->
+    <section class="section container" aria-label="Sur le plateau robotique">
+      <p class="kicker kicker--grey reveal">// SUR LE PLATEAU ROBOTIQUE · POLYTECH DIJON</p>
+      <div class="grid">
+        <figure class="photo reveal">
+          <img src="images/poste.jpg" alt="Christoph à son poste de programmation, devant un robot mobile">
+          <figcaption>Au poste de programmation</figcaption>
+        </figure>
+        <figure class="photo reveal">
+          <img src="images/equipe.jpg" alt="Christoph et trois camarades sur le plateau robotique">
+          <figcaption>Avec l'équipe projet</figcaption>
+        </figure>
+      </div>
+    </section>
+    <!-- ============ PARCOURS ACADÉMIQUE ============ -->
+    <!-- À coller JUSTE AVANT <section id="certifs"> -->
+    <section id="parcours" class="section container">
+      <div class="section__head reveal">
+        <div>
+          <p class="kicker">04 // PARCOURS</p>
+          <h2>De Yaoundé à Dijon.</h2>
+        </div>
+        <p class="muted">Des réseaux informatiques à la robotique : un parcours entre le Cameroun et la France.</p>
+      </div>
+
+      <ol class="timeline">
+
+        <li class="tl reveal">
+          <span class="tl__node" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+          </span>
+          <div class="tl__card">
+            <p class="tl__date"><span class="led"></span> 2026 – AUJOURD'HUI · EN COURS</p>
+            <h3>Diplôme d'ingénieur, spécialité robotique</h3>
+            <p class="tl__school">Polytech Dijon · Dijon, France</p>
+            <p class="muted">Commande de robots, systèmes embarqués, vision par ordinateur et mécatronique.</p>
+          </div>
+        </li>
+
+        <li class="tl reveal">
+          <span class="tl__node tl__node--orange" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+          </span>
+          <div class="tl__card">
+            <p class="tl__date">2026 · DIPLÔMÉ</p>
+            <h3>Ingénieur des travaux informatiques &amp; Licence 3, option systèmes et réseaux</h3>
+            <p class="tl__school">Institut Africain d'Informatique (IAI) · Yaoundé, Cameroun</p>
+            <p class="muted">Administration réseau (OSPF, BGP, VLAN), architecture logicielle, développement d'applications et Internet des objets.</p>
+          </div>
+        </li>
+
+        <li class="tl reveal">
+          <span class="tl__node" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+          </span>
+          <div class="tl__card">
+            <p class="tl__date">2024 – 2025</p>
+            <h3>Diplôme de technicien supérieur</h3>
+            <p class="tl__school">Institut Africain d'Informatique (IAI) · Yaoundé, Cameroun</p>
+            <p class="muted">Algorithmique, maintenance des systèmes, réseaux locaux et développement d'applications web et mobiles.</p>
+          </div>
+        </li>
+
+        <li class="tl reveal">
+          <span class="tl__node tl__node--orange" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+          </span>
+          <div class="tl__card">
+            <p class="tl__date">2023 – 2024</p>
+            <h3>Baccalauréat scientifique</h3>
+            <p class="tl__school">Collège la Perle Plus · Yaoundé, Cameroun</p>
+            <p class="muted">Mathématiques, physique, chimie et informatique.</p>
+          </div>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <!-- ============ CERTIFICATIONS ============ -->
+    <!-- Remplace TOUTE l'ancienne <section id="certifs"> ... </section> -->
+    <section id="certifs" class="section container">
+      <div class="section__head reveal">
+        <div>
+          <p class="kicker">04 // CERTIFICATIONS</p>
+          <h2>Validé. Certifié. Opérationnel.</h2>
+        </div>
+        <p class="muted">Chaque certification peut être vérifiée en ligne sur la plateforme officielle de l'organisme.</p>
+      </div>
+
+      <div class="certs">
+
+        <article class="cert reveal">
+          <a class="cert__thumb" href="images/certifs/cert-nova.jpeg" target="_blank" rel="noopener">
+            <img src="images/certifs/cert-nova.jpeg" alt="Certificat Robotique et automatisme, Nova Savoir" loading="lazy">
+          </a>
+          <div class="cert__top"><span class="cert__badge" aria-hidden="true">✓</span><p class="card__tag">CERT_01 · NOVA SAVOIR</p></div>
+          <h3>Robotique et automatisme</h3>
+          <p class="muted">Les bases de l'automatisme et de la robotique.</p>
+          <p class="cert__code">Code : 1002224NS1159304</p>
+          <div class="cert__links">
+            <a href="images/certifs/cert-nova.jpeg" target="_blank" rel="noopener">Voir ↗</a>
+            <a class="cert__verify" href="https://novasavo.com/certificate/1002224NS1159304" target="_blank" rel="noopener">Vérifier ↗</a>
+          </div>
+        </article>
+
+        <article class="cert reveal">
+          <a class="cert__thumb" href="images/certifs/cert-cpp.png" target="_blank" rel="noopener">
+            <img src="images/certifs/cert-cpp.png" alt="Badge Certification C++, Cisco Networking Academy" loading="lazy">
+          </a>
+          <div class="cert__top"><span class="cert__badge cert__badge--orange" aria-hidden="true">✓</span><p class="card__tag">CERT_02 · CISCO</p></div>
+          <h3>Programmation C++</h3>
+          <p class="muted">Le langage C++ appliqué à la programmation des cartes Arduino et ESP32.</p>
+          <div class="cert__links">
+            <a href="images/certifs/cert-cpp.png" target="_blank" rel="noopener">Voir ↗</a>
+            <a class="cert__verify" href="https://www.credly.com/badges/eaec2490-3ad9-46df-a821-ea0e49fab350/public_url" target="_blank" rel="noopener">Vérifier ↗</a>
+          </div>
+        </article>
+
+        <article class="cert reveal">
+          <a class="cert__thumb" href="images/certifs/cert-python.png" target="_blank" rel="noopener">
+            <img src="images/certifs/cert-python.png" alt="Badge Certification Python, Cisco Networking Academy" loading="lazy">
+          </a>
+          <div class="cert__top"><span class="cert__badge" aria-hidden="true">✓</span><p class="card__tag">CERT_03 · CISCO</p></div>
+          <h3>Programmation Python</h3>
+          <p class="muted">Les bases de Python pour la science des données, l'IA et la robotique.</p>
+          <div class="cert__links">
+            <a href="images/certifs/cert-python.png" target="_blank" rel="noopener">Voir ↗</a>
+            <a class="cert__verify" href="https://www.credly.com/badges/f0e5a433-537b-40d1-8702-1f90778eaad5/public_url" target="_blank" rel="noopener">Vérifier ↗</a>
+          </div>
+        </article>
+
+        <article class="cert reveal">
+          <a class="cert__thumb" href="images/certifs/cert-iot.png" target="_blank" rel="noopener">
+            <img src="images/certifs/cert-iot.png" alt="Badge Introduction à l'Internet des objets, Cisco Networking Academy" loading="lazy">
+          </a>
+          <div class="cert__top"><span class="cert__badge cert__badge--orange" aria-hidden="true">✓</span><p class="card__tag">CERT_04 · CISCO</p></div>
+          <h3>Introduction à l'Internet des objets</h3>
+          <p class="muted">Comment les objets connectés et les systèmes embarqués communiquent.</p>
+          <div class="cert__links">
+            <a href="images/certifs/cert-iot.png" target="_blank" rel="noopener">Voir ↗</a>
+            <a class="cert__verify" href="https://www.credly.com/badges/8831ceb2-1a48-439a-9cd8-76c98d64cfb8/public_url" target="_blank" rel="noopener">Vérifier ↗</a>
+          </div>
+        </article>
+
+        <article class="cert reveal">
+          <a class="cert__thumb" href="images/certifs/cert-cyber.png" target="_blank" rel="noopener">
+            <img src="images/certifs/cert-cyber.png" alt="Badge Introduction à la cybersécurité, Cisco Networking Academy" loading="lazy">
+          </a>
+          <div class="cert__top"><span class="cert__badge" aria-hidden="true">✓</span><p class="card__tag">CERT_05 · CISCO</p></div>
+          <h3>Introduction à la cybersécurité</h3>
+          <p class="muted">Les menaces actuelles et les techniques de sécurité utilisées en entreprise.</p>
+          <div class="cert__links">
+            <a href="images/certifs/cert-cyber.png" target="_blank" rel="noopener">Voir ↗</a>
+            <a class="cert__verify" href="https://www.credly.com/badges/8a1c0278-66a1-484a-be9c-891da124660b/public_url" target="_blank" rel="noopener">Vérifier ↗</a>
+          </div>
+        </article>
+
+        <article class="cert reveal">
+          <a class="cert__thumb" href="images/certifs/cert-secu-terminaux.png" target="_blank" rel="noopener">
+            <img src="images/certifs/cert-secu-terminaux.png" alt="Badge Sécurité des terminaux, Cisco Networking Academy" loading="lazy">
+          </a>
+          <div class="cert__top"><span class="cert__badge cert__badge--orange" aria-hidden="true">✓</span><p class="card__tag">CERT_06 · CISCO</p></div>
+          <h3>Sécurité des terminaux</h3>
+          <p class="muted">Les types de réseaux, leurs topologies et leur sécurisation.</p>
+          <div class="cert__links">
+            <a href="images/certifs/cert-secu-terminaux.png" target="_blank" rel="noopener">Voir ↗</a>
+            <a class="cert__verify" href="https://www.credly.com/badges/38366dc1-d14e-47df-9aa8-4fb7f3297b50/public_url" target="_blank" rel="noopener">Vérifier ↗</a>
+          </div>
+        </article>
+
+        <article class="cert reveal">
+          <a class="cert__thumb" href="images/certifs/cert-data.png" target="_blank" rel="noopener">
+            <img src="images/certifs/cert-data.png" alt="Badge Introduction à la science des données, Cisco Networking Academy" loading="lazy">
+          </a>
+          <div class="cert__top"><span class="cert__badge" aria-hidden="true">✓</span><p class="card__tag">CERT_07 · CISCO</p></div>
+          <h3>Introduction à la science des données</h3>
+          <p class="muted">Les outils de traitement et de visualisation des données.</p>
+          <div class="cert__links">
+            <a href="images/certifs/cert-data.png" target="_blank" rel="noopener">Voir ↗</a>
+            <a class="cert__verify" href="https://www.credly.com/badges/1cdcb390-e773-4830-af39-e629c0e62b6f/public_url" target="_blank" rel="noopener">Vérifier ↗</a>
+          </div>
+        </article>
+
+        <article class="cert reveal">
+          <a class="cert__thumb" href="images/certifs/cert-onudc-politiques.png" target="_blank" rel="noopener">
+            <img src="images/certifs/cert-onudc-politiques.png" alt="Certificat Élaboration et mise en œuvre de politiques et procédures, ONUDC" loading="lazy">
+          </a>
+          <div class="cert__top"><span class="cert__badge cert__badge--orange" aria-hidden="true">✓</span><p class="card__tag">CERT_08 · ONUDC</p></div>
+          <h3>Politiques et procédures de sécurité</h3>
+          <p class="muted">Élaborer et mettre en œuvre des politiques de sécurité pour se protéger des attaques.</p>
+          <div class="cert__links">
+            <a href="images/certifs/cert-onudc-politiques.png" target="_blank" rel="noopener">Voir ↗</a>
+            <a class="cert__verify" href="https://elearningunodc.org/pluginfile.php/1/tool_certificate/issues/1778236314/9085631332CT.pdf" target="_blank" rel="noopener">Vérifier ↗</a>
+          </div>
+        </article>
+
+
+      </div>
+    </section>
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section container contact reveal">
+      <p class="kicker">05 // CONTACT</p>
+      <h2 class="contact__title">Construisons quelque chose qui bouge.</h2>
+      <a href="mailto:votre.email@exemple.com" class="btn btn--primary btn--big">christophtchonang90@gmail.com</a>
+      <div class="contact__links">
+        <a href="https://www.linkedin.com/in/tchonang/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/tchonang237" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#">CV (PDF) ↗</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="footer container">
+    <span>© 2026 Christoph Tchonang</span>
+    <span><span class="led"></span> SYS.OK · tous les axes opérationnels</span>
+  </footer>
+
+  <!-- Scripts (on les remplira aux étapes 7, 8 et 9) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/robot.js"></script>
+</body>
 </html>

@@ -19,14 +19,14 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;            // rendu « ciné
 renderer.toneMappingExposure = 1.15;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x07090d, 6.5, 13);                  // le sol se fond dans le noir au loin
+scene.fog = new THREE.Fog(0x0a0f0d, 6.5, 13);                  // le sol se fond dans le noir au loin
 
 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
 
 // ---------------------------------------------------------
 // 2. LA LUMIÈRE
 // ---------------------------------------------------------
-scene.add(new THREE.HemisphereLight(0xbfd8ff, 0x05070a, 0.35)); // lumière d'ambiance ciel/sol
+scene.add(new THREE.HemisphereLight(0xd8f5ea, 0x070b09, 0.35)); // lumière d'ambiance ciel/sol
 
 const key = new THREE.DirectionalLight(0xffffff, 1.7);          // lumière principale (soleil)
 key.position.set(4, 7, 5);
@@ -35,11 +35,11 @@ key.shadow.mapSize.set(1024, 1024);
 Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 });
 scene.add(key);
 
-const rim = new THREE.DirectionalLight(0x00e5a0, 0.9);          // contre-jour vert (couleur du site)
+const rim = new THREE.DirectionalLight(0x14c38e, 0.9);          // contre-jour vert (charte)
 rim.position.set(-5, 3, -4);
 scene.add(rim);
 
-const warm = new THREE.PointLight(0xff6b2c, 0.9, 10);           // touche orange
+const warm = new THREE.PointLight(0xf5a524, 0.9, 10);           // touche ambre (charte)
 warm.position.set(3, 1.2, -3);
 scene.add(warm);
 
@@ -52,7 +52,7 @@ const H = Math.PI / 2; // 90° en radians
 const mat = (color, metalness, roughness, emissive = 0x000000) =>
   new THREE.MeshStandardMaterial({ color, metalness, roughness, emissive });
 
-const yellow = mat(0xf2c200, 0.25, 0.36); // peinture jaune industrielle
+const yellow = mat(0x14c38e, 0.25, 0.36); // vert de la charte
 const dark   = mat(0x2a2f36, 0.6, 0.35);  // moteurs / articulations
 const black  = mat(0x111418, 0.4, 0.6);   // socle
 const chrome = mat(0xd0d7de, 1, 0.18);    // pièces métalliques
@@ -79,10 +79,10 @@ function joint(parent, position) {
 // ---------------------------------------------------------
 // 4. LE DÉCOR : SOL, GRILLE, CERCLE
 // ---------------------------------------------------------
-const floor = piece(new THREE.CircleGeometry(3.4, 64), mat(0x05070a, 0.1, 1), scene, [0, 0, 0], [-H, 0, 0]);
+const floor = piece(new THREE.CircleGeometry(3.4, 64), mat(0x070b09, 0.1, 1), scene, [0, 0, 0], [-H, 0, 0]);
 floor.castShadow = false;
 
-const grid = new THREE.GridHelper(7, 28, 0x00e5a0, 0x1a2630);
+const grid = new THREE.GridHelper(7, 28, 0x14c38e, 0x1d2e27);
 grid.material.transparent = true;
 grid.material.opacity = 0.22;
 grid.position.y = 0.002;
@@ -90,7 +90,7 @@ scene.add(grid);
 
 const ring = new THREE.Mesh(
   new THREE.RingGeometry(2.05, 2.08, 128),
-  new THREE.MeshBasicMaterial({ color: 0x00e5a0, transparent: true, opacity: 0.6 })
+  new THREE.MeshBasicMaterial({ color: 0x14c38e, transparent: true, opacity: 0.6 })
 );
 ring.rotation.x = -H;
 ring.position.y = 0.004;
@@ -152,10 +152,10 @@ const HIGH = 0.75;         // hauteur de passage, au-dessus des obstacles
 const zone = (angle, glow) =>
   piece(new THREE.CylinderGeometry(0.3, 0.3, 0.03, 40), mat(0x0b1014, 0.3, 0.7, glow),
         scene, [R * Math.cos(angle), 0.015, -R * Math.sin(angle)]);
-zone(ZONE_A, 0x003322); // zone verte
-zone(ZONE_B, 0x331405); // zone orange
+zone(ZONE_A, 0x04301f); // zone verte
+zone(ZONE_B, 0x332405); // zone ambre
 
-const part = piece(new THREE.BoxGeometry(0.16, 0.16, 0.16), mat(0xff6b2c, 0.2, 0.4, 0x3a1204),
+const part = piece(new THREE.BoxGeometry(0.16, 0.16, 0.16), mat(0xf5a524, 0.2, 0.4, 0x3a2604),
                    scene, [R * Math.cos(ZONE_A), LOW, -R * Math.sin(ZONE_A)]);
 part.rotation.y = ZONE_A;
 

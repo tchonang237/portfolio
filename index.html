@@ -6,10 +6,11 @@
   <title>Christoph Tchonang · Portfolio robotique</title>
   <meta name="description" content="Portfolio de Christoph Tchonang, élève ingénieur en robotique à Polytech Dijon.">
 
-  <!-- Polices Google : Space Grotesk (titres), Inter (texte), JetBrains Mono (style « machine ») -->
+  <!-- Polices de la charte : Sora (titres), Inter (texte), IBM Plex Mono (style « machine ») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -17,16 +18,16 @@
 
   <!-- ============ MENU ============ -->
   <header class="nav">
-    <a href="#top" class="nav__logo">
-      <span class="gear" aria-hidden="true"></span>
-      Christoph Tchonang
+    <a href="#top" class="nav__logo" aria-label="Christoph Tchonang, retour en haut">
+      <img src="assets/logo.svg" alt="Christoph Tchonang — Robotique" width="250" height="44">
     </a>
     <nav class="nav__links" aria-label="Menu principal">
       <a href="#projets">01 · Projets</a>
       <a href="#methode">02 · Méthode</a>
       <a href="#apropos">03 · À propos</a>
-      <a href="#certifs">04 · Certifications</a>
-      <a href="#contact">05 · Contact</a>
+      <a href="#parcours">04 · Parcours</a>
+      <a href="#certifs">05 · Certifications</a>
+      <a href="#contact">06 · Contact</a>
       <span class="status"><span class="led"></span>EN LIGNE</span>
     </nav>
   </header>
@@ -256,7 +257,7 @@
     <section id="certifs" class="section container">
       <div class="section__head reveal">
         <div>
-          <p class="kicker">04 // CERTIFICATIONS</p>
+          <p class="kicker">05 // CERTIFICATIONS</p>
           <h2>Validé. Certifié. Opérationnel.</h2>
         </div>
         <p class="muted">Chaque certification peut être vérifiée en ligne sur la plateforme officielle de l'organisme.</p>
@@ -374,9 +375,9 @@
     </section>
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section container contact reveal">
-      <p class="kicker">05 // CONTACT</p>
+      <p class="kicker">06 // CONTACT</p>
       <h2 class="contact__title">Construisons quelque chose qui bouge.</h2>
-      <a href="mailto:votre.email@exemple.com" class="btn btn--primary btn--big">christophtchonang90@gmail.com</a>
+      <a href="mailto:christophtchonang90@gmail.com" class="btn btn--primary btn--big">christophtchonang90@gmail.com</a>
       <div class="contact__links">
         <a href="https://www.linkedin.com/in/tchonang/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://github.com/tchonang237" target="_blank" rel="noopener">GitHub ↗</a>
@@ -388,7 +389,7 @@
 
   <!-- ============ PIED DE PAGE ============ -->
   <footer class="footer container">
-    <span>© 2026 Christoph Tchonang</span>
+    <span class="footer__brand"><img src="assets/monogramme.svg" alt="" width="28" height="28">© 2026 Christoph Tchonang</span>
     <span><span class="led"></span> SYS.OK · tous les axes opérationnels</span>
   </footer>
 

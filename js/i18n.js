@@ -13,7 +13,7 @@ const HTML_LANG = { fr: "fr", en: "en", es: "es", zh: "zh-Hans" };
 const T = {
   // ---- Mise à jour avec le CV (décembre 2026) ----
   "Portfolio de Christoph Tchonang, élève ingénieur en robotique et instrumentation à Polytech Dijon, en recherche de stage.": { en: "Portfolio of Christoph Tchonang, robotics and instrumentation engineering student at Polytech Dijon, looking for an internship.", es: "Portafolio de Christoph Tchonang, estudiante de ingeniería en robótica e instrumentación en Polytech Dijon, en busca de prácticas.", zh: "Christoph Tchonang 的作品集，第戎理工学院（Polytech Dijon）机器人与仪器工程专业学生，正在寻找实习机会。" },
-  "Élève ingénieur en première année, robotique et instrumentation, à Polytech Dijon. Je recherche un stage en robotique.": { en: "First-year engineering student in robotics and instrumentation at Polytech Dijon. I am looking for an internship in robotics.", es: "Estudiante de primer año de ingeniería, robótica e instrumentación, en Polytech Dijon. Busco unas prácticas en robótica.", zh: "第戎理工学院机器人与仪器专业工程师阶段一年级学生。正在寻找机器人方向的实习。" },
+  "Élève ingénieur en première année, robotique et instrumentation, à Polytech Dijon. Je recherche un stage de 3 mois en robotique, de juin à août 2027.": { en: "First-year engineering student in robotics and instrumentation at Polytech Dijon. I am looking for a 3-month internship in robotics, from June to August 2027.", es: "Estudiante de primer año de ingeniería, robótica e instrumentación, en Polytech Dijon. Busco unas prácticas de 3 meses en robótica, de junio a agosto de 2027.", zh: "第戎理工学院机器人与仪器专业工程师阶段一年级学生。正在寻找2027年6月至8月、为期3个月的机器人方向实习。" },
   "Mon CV (PDF)": { en: "My résumé (PDF)", es: "Mi CV (PDF)", zh: "我的简历（PDF）" },
   "02 · Expérience": { en: "02 · Experience", es: "02 · Experiencia", zh: "02 · 实习经历" },
   "ÉLÈVE INGÉNIEUR · ROBOTIQUE ET INSTRUMENTATION": { en: "ENGINEERING STUDENT · ROBOTICS AND INSTRUMENTATION", es: "ESTUDIANTE DE INGENIERÍA · ROBÓTICA E INSTRUMENTACIÓN", zh: "工程专业学生 · 机器人与仪器" },
@@ -48,6 +48,7 @@ const T = {
   "débutant": { en: "beginner", es: "principiante", zh: "初级" },
   "Chinois": { en: "Chinese", es: "Chino", zh: "中文" },
   "débutant, HSK 1": { en: "beginner, HSK 1", es: "principiante, HSK 1", zh: "初级，HSK 1" },
+  "Mobilité : permis de conduire": { en: "Mobility: driving licence", es: "Movilidad: permiso de conducir", zh: "出行：持有驾驶执照" },
   "Hors ligne : robotique, football, coiffure homme, création de contenu": { en: "Offline: robotics, football, men's hairdressing, content creation", es: "Fuera de línea: robótica, fútbol, peluquería masculina, creación de contenido", zh: "离线时间：机器人、足球、男士理发、内容创作" },
   "> diagnostic --competences": { en: "> diagnostic --skills", es: "> diagnostico --competencias", zh: "> diagnostic --技能" },
   "> diagnostic --langues": { en: "> diagnostic --languages", es: "> diagnostico --idiomas", zh: "> diagnostic --语言" },

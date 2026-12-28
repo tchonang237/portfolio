@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Christoph Tchonang · Portfolio robotique</title>
-  <meta name="description" content="Portfolio de Christoph Tchonang, élève ingénieur en robotique à Polytech Dijon.">
+  <meta name="description" content="Portfolio de Christoph Tchonang, élève ingénieur en robotique et instrumentation à Polytech Dijon, en recherche de stage.">
 
   <!-- Polices de la charte : Sora (titres), Inter (texte), IBM Plex Mono (style « machine ») -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,11 +23,12 @@
     </a>
     <nav class="nav__links" aria-label="Menu principal">
       <a href="#projets">01 · Projets</a>
-      <a href="#methode">02 · Méthode</a>
-      <a href="#apropos">03 · À propos</a>
-      <a href="#parcours">04 · Parcours</a>
-      <a href="#certifs">05 · Certifications</a>
-      <a href="#contact">06 · Contact</a>
+      <a href="#experience">02 · Expérience</a>
+      <a href="#methode">03 · Méthode</a>
+      <a href="#apropos">04 · À propos</a>
+      <a href="#parcours">05 · Parcours</a>
+      <a href="#certifs">06 · Certifications</a>
+      <a href="#contact">07 · Contact</a>
       <div class="lang" role="group" aria-label="Langue">
         <button type="button" data-lang="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
         <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
@@ -50,9 +51,10 @@
       <div class="container hero__content">
         <p class="kicker">// INITIALISATION · CHRISTOPH TCHONANG</p>
         <h1 class="hero__title">Je donne du mouvement aux idées<span class="caret">_</span></h1>
-        <p class="hero__text">Élève ingénieur en robotique à Polytech Dijon : robots industriels, cobots, conception mécatronique et impression 3D.</p>
+        <p class="hero__text">Élève ingénieur en première année, robotique et instrumentation, à Polytech Dijon. Je recherche un stage en robotique.</p>
         <div class="hero__buttons">
           <a href="#projets" class="btn btn--primary">Voir mes projets</a>
+          <a href="assets/CV_Christoph_Tchonang.pdf" class="btn btn--ghost" target="_blank" rel="noopener">Mon CV (PDF)</a>
           <a href="#contact" class="btn btn--ghost">Me contacter</a>
         </div>
       </div>
@@ -130,12 +132,58 @@
             <ul class="chips"><li class="chip">Niryo Ned2</li><li class="chip">Convoyeur</li><li class="chip">Tri automatique</li></ul>
           </div>
         </article>
+
+        <article class="card reveal">
+          <div class="card__media card__media--small">
+            <img src="images/robot-escalier.jpg" alt="Robot mobile jaune et noir, imprimé en 3D, en train de monter un escalier">
+            <span class="scan scan--orange" aria-hidden="true"></span>
+          </div>
+          <div class="card__body">
+            <p class="card__tag">PROJET_04 · EN ÉQUIPE</p>
+            <h3>Robot mobile qui monte les escaliers</h3>
+            <p>Modélisation, conception et impression 3D d'un robot qui s'adapte à la hauteur des marches et s'arrête en haut de l'escalier.</p>
+            <ul class="chips"><li class="chip">SolidWorks</li><li class="chip">C++</li><li class="chip">Arduino</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ EXPÉRIENCE ============ -->
+    <section id="experience" class="section container">
+      <div class="section__head reveal">
+        <div>
+          <p class="kicker">02 // EXPÉRIENCE</p>
+          <h2>Deux stages, deux machines.</h2>
+        </div>
+        <p class="muted">Réalisés chez Welldone &amp; Co Limited, pendant ma formation à l'IAI Cameroun.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card__body">
+            <p class="card__tag">STAGE DE FIN D'ÉTUDES · 2025 · 3 MOIS</p>
+            <h3>Robot transporteur d'échantillons médicaux</h3>
+            <p class="card__place">Welldone &amp; Co Limited · Cameroun</p>
+            <p>Conception et sécurisation du pilotage à distance d'une voiture robotisée. Son ESP32-CAM envoie un flux vidéo en temps réel à un programme de reconnaissance faciale sur PC.</p>
+            <ul class="chips"><li class="chip">ESP32-CAM</li><li class="chip">C++</li><li class="chip">Python</li><li class="chip">OpenCV</li></ul>
+          </div>
+        </article>
+
+        <article class="card card--exp reveal">
+          <div class="card__side"><img src="images/couveuse.jpg" alt="Couveuse en bois avec deux plateaux à œufs et un écran de contrôle"></div>
+          <div class="card__body">
+            <p class="card__tag">STAGE DE DTS · 2024 – 2025 · 3 MOIS</p>
+            <h3>Couveuse connectée intelligente</h3>
+            <p class="card__place">Welldone &amp; Co Limited · Cameroun</p>
+            <p>Conception d'un incubateur automatisé&nbsp;: retournement des œufs, régulation de la température et suivi de l'humidité.</p>
+            <ul class="chips"><li class="chip">ESP32</li><li class="chip">Arduino</li><li class="chip">Capteurs</li></ul>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- ============ MÉTHODE ============ -->
     <section id="methode" class="section container">
-      <p class="kicker reveal">02 // MÉTHODE</p>
+      <p class="kicker reveal">03 // MÉTHODE</p>
       <h2 class="reveal">Percevoir, planifier, agir. En boucle.</h2>
       <div class="steps">
         <div class="steps__line" aria-hidden="true"></div>
@@ -149,7 +197,7 @@
     <!-- ============ À PROPOS ============ -->
     <section id="apropos" class="section container about">
       <div class="about__text reveal">
-        <p class="kicker">03 // À PROPOS</p>
+        <p class="kicker">04 // À PROPOS</p>
         <h2>Moitié mécanique, moitié code.</h2>
         <p>Passionné par la ROBOTIQUE, l'interconnexion des systèmes, le développement IoT et l'administration réseau. J'aime concevoir des solutions intelligentes qui lient le code au monde physique.</p>
         <div class="id-card">
@@ -159,23 +207,31 @@
             <span class="id-card__ok">ID VÉRIFIÉ ✓</span>
           </div>
           <div>
-            <p class="id-card__name">Christoph Tchonang</p>
-            <p class="id-card__role">ÉLÈVE INGÉNIEUR · ROBOTIQUE</p>
+            <p class="id-card__name">TCHONANG NGANGOUM Christoph Peclard</p>
+            <p class="id-card__role">ÉLÈVE INGÉNIEUR · ROBOTIQUE ET INSTRUMENTATION</p>
           </div>
         </div>
       </div>
 
       <div class="terminal reveal">
         <div class="gears" aria-hidden="true"><span class="gears__big"></span><span class="gears__small"></span></div>
-        <p class="terminal__cmd">&gt; diagnostic --domaines</p>
+        <p class="terminal__cmd">&gt; diagnostic --competences</p>
         <ul class="terminal__list">
-          <li><span class="led"></span>Robotique &amp; cobotique</li>
-          <li><span class="led"></span>Mécatronique &amp; CAO</li>
-          <li><span class="led led--orange"></span>Vision par ordinateur</li>
-          <li><span class="led"></span>Programmation embarquée</li>
-          <li><span class="led led--orange"></span>Automatique &amp; contrôle</li>
+          <li><span class="led"></span><div><span>Robotique industrielle</span><small>FANUC (TP, KAREL, ROBOGUIDE), Niryo Ned2</small></div></li>
+          <li><span class="led"></span><div><span>IoT et embarqué</span><small>Arduino, ESP32, ESP32-CAM, capteurs et actionneurs</small></div></li>
+          <li><span class="led led--orange"></span><div><span>CAO et prototypage</span><small>SolidWorks, impression 3D</small></div></li>
+          <li><span class="led"></span><div><span>Développement</span><small>Python (Django), C++ / CMake, JavaScript (Vue 3), React Native, OpenCV</small></div></li>
+          <li><span class="led led--orange"></span><div><span>Réseaux et systèmes</span><small>Cisco (CCNA 3), Huawei, OSPF, BGP, VLAN, STP, MPLS, Linux</small></div></li>
         </ul>
-        <p class="terminal__status">&gt; statut : prêt pour de nouveaux projets<span class="caret">▮</span></p>
+        <p class="terminal__cmd">&gt; diagnostic --langues</p>
+        <ul class="terminal__list terminal__list--2">
+          <li><span class="led"></span><div><span>Français</span><small>langue maternelle</small></div></li>
+          <li><span class="led"></span><div><span>Anglais</span><small>intermédiaire</small></div></li>
+          <li><span class="led"></span><div><span>Espagnol</span><small>débutant</small></div></li>
+          <li><span class="led"></span><div><span>Chinois</span><small>débutant, HSK 1</small></div></li>
+        </ul>
+        <p class="terminal__cmd terminal__cmd--last">Hors ligne : robotique, football, coiffure homme, création de contenu</p>
+        <p class="terminal__status">&gt; statut : en recherche de stage<span class="caret">▮</span></p>
       </div>
     </section>
 
@@ -198,7 +254,7 @@
     <section id="parcours" class="section container">
       <div class="section__head reveal">
         <div>
-          <p class="kicker">04 // PARCOURS</p>
+          <p class="kicker">05 // PARCOURS</p>
           <h2>De Yaoundé à Dijon.</h2>
         </div>
         <p class="muted">Des réseaux informatiques à la robotique : un parcours entre le Cameroun et la France.</p>
@@ -212,7 +268,7 @@
           </span>
           <div class="tl__card">
             <p class="tl__date"><span class="led"></span> 2026 – AUJOURD'HUI · EN COURS</p>
-            <h3>Diplôme d'ingénieur, spécialité robotique</h3>
+            <h3>Cycle ingénieur (1re année), robotique et instrumentation</h3>
             <p class="tl__school">Polytech Dijon · Dijon, France</p>
             <p class="muted">Commande de robots, systèmes embarqués, vision par ordinateur et mécatronique.</p>
           </div>
@@ -263,7 +319,7 @@
     <section id="certifs" class="section container">
       <div class="section__head reveal">
         <div>
-          <p class="kicker">05 // CERTIFICATIONS</p>
+          <p class="kicker">06 // CERTIFICATIONS</p>
           <h2>Validé. Certifié. Opérationnel.</h2>
         </div>
         <p class="muted">Chaque certification peut être vérifiée en ligne sur la plateforme officielle de l'organisme.</p>
@@ -376,18 +432,29 @@
           </div>
         </article>
 
-
+        <article class="cert reveal">
+          <a class="cert__thumb" href="images/certifs/cert-onudc-cyber.png" target="_blank" rel="noopener">
+            <img src="images/certifs/cert-onudc-cyber.png" alt="Certificat Cybercriminalité, ONUDC" loading="lazy">
+          </a>
+          <div class="cert__top"><span class="cert__badge" aria-hidden="true">✓</span><p class="card__tag">CERT_09 · ONUDC</p></div>
+          <h3>Cybercriminalité</h3>
+          <p class="muted">Comprendre la cybercriminalité et ses enjeux.</p>
+          <div class="cert__links">
+            <a href="images/certifs/cert-onudc-cyber.png" target="_blank" rel="noopener">Voir ↗</a>
+            <a class="cert__verify" href="https://elearningunodc.org/pluginfile.php/1/tool_certificate/issues/1776212787/7450635609CT.pdf" target="_blank" rel="noopener">Vérifier ↗</a>
+          </div>
+        </article>
       </div>
     </section>
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section container contact reveal">
-      <p class="kicker">06 // CONTACT</p>
+      <p class="kicker">07 // CONTACT</p>
       <h2 class="contact__title">Construisons quelque chose qui bouge.</h2>
-      <a href="mailto:christophtchonang90@gmail.com" class="btn btn--primary btn--big">christophtchonang90@gmail.com</a>
+      <a href="mailto:Christoph-Peclard_Tchonang-Ngangoum@etu.ube.fr" class="btn btn--primary btn--big btn--mail">Christoph-Peclard_Tchonang-Ngangoum@etu.ube.fr</a>
       <div class="contact__links">
         <a href="https://www.linkedin.com/in/tchonang/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://github.com/tchonang237" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="#">CV (PDF) ↗</a>
+        <a href="assets/CV_Christoph_Tchonang.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a>
       </div>
     </section>
 

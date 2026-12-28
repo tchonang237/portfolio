@@ -11,6 +11,52 @@ const LANGS = ["fr", "en", "es", "zh"];
 const HTML_LANG = { fr: "fr", en: "en", es: "es", zh: "zh-Hans" };
 
 const T = {
+  // ---- Mise à jour avec le CV (décembre 2026) ----
+  "Portfolio de Christoph Tchonang, élève ingénieur en robotique et instrumentation à Polytech Dijon, en recherche de stage.": { en: "Portfolio of Christoph Tchonang, robotics and instrumentation engineering student at Polytech Dijon, looking for an internship.", es: "Portafolio de Christoph Tchonang, estudiante de ingeniería en robótica e instrumentación en Polytech Dijon, en busca de prácticas.", zh: "Christoph Tchonang 的作品集，第戎理工学院（Polytech Dijon）机器人与仪器工程专业学生，正在寻找实习机会。" },
+  "Élève ingénieur en première année, robotique et instrumentation, à Polytech Dijon. Je recherche un stage en robotique.": { en: "First-year engineering student in robotics and instrumentation at Polytech Dijon. I am looking for an internship in robotics.", es: "Estudiante de primer año de ingeniería, robótica e instrumentación, en Polytech Dijon. Busco unas prácticas en robótica.", zh: "第戎理工学院机器人与仪器专业工程师阶段一年级学生。正在寻找机器人方向的实习。" },
+  "Mon CV (PDF)": { en: "My résumé (PDF)", es: "Mi CV (PDF)", zh: "我的简历（PDF）" },
+  "02 · Expérience": { en: "02 · Experience", es: "02 · Experiencia", zh: "02 · 实习经历" },
+  "ÉLÈVE INGÉNIEUR · ROBOTIQUE ET INSTRUMENTATION": { en: "ENGINEERING STUDENT · ROBOTICS AND INSTRUMENTATION", es: "ESTUDIANTE DE INGENIERÍA · ROBÓTICA E INSTRUMENTACIÓN", zh: "工程专业学生 · 机器人与仪器" },
+  "Cycle ingénieur (1re année), robotique et instrumentation": { en: "Engineering degree (1st year), robotics and instrumentation", es: "Ciclo de ingeniería (1.er año), robótica e instrumentación", zh: "工程师阶段（一年级），机器人与仪器" },
+  "Robot mobile jaune et noir, imprimé en 3D, en train de monter un escalier": { en: "Yellow and black 3D-printed mobile robot climbing stairs", es: "Robot móvil amarillo y negro, impreso en 3D, subiendo una escalera", zh: "正在爬楼梯的黄黑色 3D 打印移动机器人" },
+  "Couveuse en bois avec deux plateaux à œufs et un écran de contrôle": { en: "Wooden incubator with two egg trays and a control display", es: "Incubadora de madera con dos bandejas de huevos y una pantalla de control", zh: "带两层蛋盘和控制显示屏的木制孵化器" },
+  "PROJET_04 · EN ÉQUIPE": { en: "PROJECT_04 · TEAM", es: "PROYECTO_04 · EN EQUIPO", zh: "项目_04 · 团队合作" },
+  "Robot mobile qui monte les escaliers": { en: "Stair-climbing mobile robot", es: "Robot móvil que sube escaleras", zh: "爬楼梯移动机器人" },
+  "Modélisation, conception et impression 3D d'un robot qui s'adapte à la hauteur des marches et s'arrête en haut de l'escalier.": { en: "Modeling, design and 3D printing of a robot that adapts to the height of the steps and stops at the top of the stairs.", es: "Modelado, diseño e impresión 3D de un robot que se adapta a la altura de los escalones y se detiene al final de la escalera.", zh: "对一台能适应台阶高度并在楼梯顶端停下的机器人进行建模、设计与 3D 打印。" },
+  "Welldone & Co Limited · Cameroun": { en: "Welldone & Co Limited · Cameroon", es: "Welldone & Co Limited · Camerún", zh: "Welldone & Co Limited · 喀麦隆" },
+  "02 // EXPÉRIENCE": { en: "02 // EXPERIENCE", es: "02 // EXPERIENCIA", zh: "02 // 实习经历" },
+  "Deux stages, deux machines.": { en: "Two internships, two machines.", es: "Dos prácticas, dos máquinas.", zh: "两段实习，两台机器。" },
+  "Réalisés chez Welldone & Co Limited, pendant ma formation à l'IAI Cameroun.": { en: "Completed at Welldone & Co Limited, during my studies at IAI Cameroon.", es: "Realizadas en Welldone & Co Limited, durante mi formación en el IAI Camerún.", zh: "在喀麦隆 IAI 学习期间，于 Welldone & Co Limited 完成。" },
+  "STAGE DE FIN D'ÉTUDES · 2025 · 3 MOIS": { en: "FINAL-YEAR INTERNSHIP · 2025 · 3 MONTHS", es: "PRÁCTICAS DE FIN DE ESTUDIOS · 2025 · 3 MESES", zh: "毕业实习 · 2025 · 3 个月" },
+  "Robot transporteur d'échantillons médicaux": { en: "Medical sample transport robot", es: "Robot transportador de muestras médicas", zh: "医疗样本运输机器人" },
+  "Conception et sécurisation du pilotage à distance d'une voiture robotisée. Son ESP32-CAM envoie un flux vidéo en temps réel à un programme de reconnaissance faciale sur PC.": { en: "Design and security of the remote control system for a robotic car. Its ESP32-CAM streams live video to a facial recognition program on a PC.", es: "Diseño y protección del control a distancia de un coche robotizado. Su ESP32-CAM envía vídeo en tiempo real a un programa de reconocimiento facial en un PC.", zh: "设计机器人小车的远程操控系统并保障其安全。车载 ESP32-CAM 将实时视频传输到电脑上的人脸识别程序。" },
+  "STAGE DE DTS · 2024 – 2025 · 3 MOIS": { en: "TECHNICIAN DIPLOMA INTERNSHIP · 2024 – 2025 · 3 MONTHS", es: "PRÁCTICAS DE TÉCNICO SUPERIOR · 2024 – 2025 · 3 MESES", zh: "高级技师实习 · 2024 – 2025 · 3 个月" },
+  "Couveuse connectée intelligente": { en: "Smart connected egg incubator", es: "Incubadora conectada inteligente", zh: "智能联网孵化器" },
+  "Conception d'un incubateur automatisé : retournement des œufs, régulation de la température et suivi de l'humidité.": { en: "Design of an automated incubator: egg turning, temperature control and humidity monitoring.", es: "Diseño de una incubadora automatizada: volteo de los huevos, regulación de la temperatura y control de la humedad.", zh: "设计自动孵化器：自动翻蛋、温度调节与湿度监测。" },
+  "Capteurs": { en: "Sensors", es: "Sensores", zh: "传感器" },
+  "IoT et embarqué": { en: "IoT and embedded systems", es: "IoT y sistemas embebidos", zh: "物联网与嵌入式" },
+  "Arduino, ESP32, ESP32-CAM, capteurs et actionneurs": { en: "Arduino, ESP32, ESP32-CAM, sensors and actuators", es: "Arduino, ESP32, ESP32-CAM, sensores y actuadores", zh: "Arduino、ESP32、ESP32-CAM、传感器与执行器" },
+  "CAO et prototypage": { en: "CAD and prototyping", es: "CAD y prototipado", zh: "CAD 与原型制作" },
+  "SolidWorks, impression 3D": { en: "SolidWorks, 3D printing", es: "SolidWorks, impresión 3D", zh: "SolidWorks、3D 打印" },
+  "Développement": { en: "Software development", es: "Desarrollo", zh: "软件开发" },
+  "Réseaux et systèmes": { en: "Networks and systems", es: "Redes y sistemas", zh: "网络与系统" },
+  "Français": { en: "French", es: "Francés", zh: "法语" },
+  "langue maternelle": { en: "native", es: "lengua materna", zh: "母语" },
+  "Anglais": { en: "English", es: "Inglés", zh: "英语" },
+  "intermédiaire": { en: "intermediate", es: "intermedio", zh: "中级" },
+  "Espagnol": { en: "Spanish", es: "Español", zh: "西班牙语" },
+  "débutant": { en: "beginner", es: "principiante", zh: "初级" },
+  "Chinois": { en: "Chinese", es: "Chino", zh: "中文" },
+  "débutant, HSK 1": { en: "beginner, HSK 1", es: "principiante, HSK 1", zh: "初级，HSK 1" },
+  "Hors ligne : robotique, football, coiffure homme, création de contenu": { en: "Offline: robotics, football, men's hairdressing, content creation", es: "Fuera de línea: robótica, fútbol, peluquería masculina, creación de contenido", zh: "离线时间：机器人、足球、男士理发、内容创作" },
+  "> diagnostic --competences": { en: "> diagnostic --skills", es: "> diagnostico --competencias", zh: "> diagnostic --技能" },
+  "> diagnostic --langues": { en: "> diagnostic --languages", es: "> diagnostico --idiomas", zh: "> diagnostic --语言" },
+  "> statut : en recherche de stage": { en: "> status: looking for an internship", es: "> estado: en busca de prácticas", zh: "> 状态：正在寻找实习" },
+  "Certificat Cybercriminalité, ONUDC": { en: "Cybercrime certificate, UNODC", es: "Certificado de ciberdelincuencia, UNODC", zh: "网络犯罪证书，联合国毒品和犯罪问题办公室" },
+  "CERT_09 · ONUDC": { en: "CERT_09 · UNODC", es: "CERT_09 · UNODC", zh: "CERT_09 · UNODC" },
+  "Cybercriminalité": { en: "Cybercrime", es: "Ciberdelincuencia", zh: "网络犯罪" },
+  "Comprendre la cybercriminalité et ses enjeux.": { en: "Understanding cybercrime and what is at stake.", es: "Comprender la ciberdelincuencia y sus retos.", zh: "了解网络犯罪及其影响。" },
+
   // ---- Titre de l'onglet, description, accessibilité ----
   "Christoph Tchonang · Portfolio robotique": { en: "Christoph Tchonang · Robotics portfolio", es: "Christoph Tchonang · Portafolio de robótica", zh: "Christoph Tchonang · 机器人作品集" },
   "Portfolio de Christoph Tchonang, élève ingénieur en robotique à Polytech Dijon.": { en: "Portfolio of Christoph Tchonang, robotics engineering student at Polytech Dijon.", es: "Portafolio de Christoph Tchonang, estudiante de ingeniería robótica en Polytech Dijon.", zh: "Christoph Tchonang 的作品集，第戎理工学院（Polytech Dijon）机器人工程专业学生。" },
@@ -21,11 +67,11 @@ const T = {
 
   // ---- Menu ----
   "01 · Projets": { en: "01 · Projects", es: "01 · Proyectos", zh: "01 · 项目" },
-  "02 · Méthode": { en: "02 · Method", es: "02 · Método", zh: "02 · 方法" },
-  "03 · À propos": { en: "03 · About", es: "03 · Sobre mí", zh: "03 · 关于我" },
-  "04 · Parcours": { en: "04 · Background", es: "04 · Trayectoria", zh: "04 · 经历" },
-  "05 · Certifications": { en: "05 · Certifications", es: "05 · Certificaciones", zh: "05 · 证书" },
-  "06 · Contact": { en: "06 · Contact", es: "06 · Contacto", zh: "06 · 联系" },
+  "03 · Méthode": { en: "03 · Method", es: "03 · Método", zh: "03 · 方法" },
+  "04 · À propos": { en: "04 · About", es: "04 · Sobre mí", zh: "04 · 关于我" },
+  "05 · Parcours": { en: "05 · Background", es: "05 · Trayectoria", zh: "05 · 经历" },
+  "06 · Certifications": { en: "06 · Certifications", es: "06 · Certificaciones", zh: "06 · 证书" },
+  "07 · Contact": { en: "07 · Contact", es: "07 · Contacto", zh: "07 · 联系" },
   "EN LIGNE": { en: "ONLINE", es: "EN LÍNEA", zh: "在线" },
 
   // ---- Accueil ----
@@ -68,7 +114,7 @@ const T = {
   "Tri automatique": { en: "Automatic sorting", es: "Clasificación automática", zh: "自动分拣" },
 
   // ---- Méthode ----
-  "02 // MÉTHODE": { en: "02 // METHOD", es: "02 // MÉTODO", zh: "02 // 方法" },
+  "03 // MÉTHODE": { en: "03 // METHOD", es: "03 // MÉTODO", zh: "03 // 方法" },
   "Percevoir, planifier, agir. En boucle.": { en: "Sense, plan, act. In a loop.", es: "Percibir, planificar, actuar. En bucle.", zh: "感知、规划、执行，循环往复。" },
   "Percevoir": { en: "Sense", es: "Percibir", zh: "感知" },
   "Capteurs, vision, mesures : comprendre l'environnement avant de bouger.": { en: "Sensors, vision, measurements: understand the environment before moving.", es: "Sensores, visión, mediciones: entender el entorno antes de moverse.", zh: "传感器、视觉、测量：行动之前先理解环境。" },
@@ -80,7 +126,7 @@ const T = {
   "Tester, mesurer, corriger. Puis recommencer, en mieux.": { en: "Test, measure, fix. Then do it again, better.", es: "Probar, medir, corregir. Y volver a empezar, mejor.", zh: "测试、测量、修正，然后做得更好。" },
 
   // ---- À propos ----
-  "03 // À PROPOS": { en: "03 // ABOUT", es: "03 // SOBRE MÍ", zh: "03 // 关于我" },
+  "04 // À PROPOS": { en: "04 // ABOUT", es: "04 // SOBRE MÍ", zh: "04 // 关于我" },
   "Moitié mécanique, moitié code.": { en: "Half mechanics, half code.", es: "Mitad mecánica, mitad código.", zh: "一半机械，一半代码。" },
   "Passionné par la ROBOTIQUE, l'interconnexion des systèmes, le développement IoT et l'administration réseau. J'aime concevoir des solutions intelligentes qui lient le code au monde physique.": { en: "Passionate about ROBOTICS, system interconnection, IoT development and network administration. I love designing smart solutions that connect code to the physical world.", es: "Apasionado por la ROBÓTICA, la interconexión de sistemas, el desarrollo IoT y la administración de redes. Me gusta diseñar soluciones inteligentes que unen el código con el mundo físico.", zh: "热爱机器人、系统互联、物联网开发和网络管理。我喜欢设计把代码与物理世界连接起来的智能方案。" },
   "ID VÉRIFIÉ ✓": { en: "ID VERIFIED ✓", es: "ID VERIFICADO ✓", zh: "身份已验证 ✓" },
@@ -97,7 +143,7 @@ const T = {
   "Avec l'équipe projet": { en: "With the project team", es: "Con el equipo del proyecto", zh: "与项目团队一起" },
 
   // ---- Parcours ----
-  "04 // PARCOURS": { en: "04 // BACKGROUND", es: "04 // TRAYECTORIA", zh: "04 // 经历" },
+  "05 // PARCOURS": { en: "05 // BACKGROUND", es: "05 // TRAYECTORIA", zh: "05 // 经历" },
   "De Yaoundé à Dijon.": { en: "From Yaoundé to Dijon.", es: "De Yaundé a Dijon.", zh: "从雅温得到第戎。" },
   "Des réseaux informatiques à la robotique : un parcours entre le Cameroun et la France.": { en: "From computer networks to robotics: a path between Cameroon and France.", es: "De las redes informáticas a la robótica: una trayectoria entre Camerún y Francia.", zh: "从计算机网络到机器人：一段横跨喀麦隆与法国的历程。" },
   "2026 – AUJOURD'HUI · EN COURS": { en: "2026 – PRESENT · IN PROGRESS", es: "2026 – HOY · EN CURSO", zh: "2026 – 至今 · 在读" },
@@ -115,7 +161,7 @@ const T = {
   "Mathématiques, physique, chimie et informatique.": { en: "Mathematics, physics, chemistry and computer science.", es: "Matemáticas, física, química e informática.", zh: "数学、物理、化学与信息技术。" },
 
   // ---- Certifications ----
-  "05 // CERTIFICATIONS": { en: "05 // CERTIFICATIONS", es: "05 // CERTIFICACIONES", zh: "05 // 证书" },
+  "06 // CERTIFICATIONS": { en: "06 // CERTIFICATIONS", es: "06 // CERTIFICACIONES", zh: "06 // 证书" },
   "Validé. Certifié. Opérationnel.": { en: "Validated. Certified. Operational.", es: "Validado. Certificado. Operativo.", zh: "已验证。已认证。可上岗。" },
   "Chaque certification peut être vérifiée en ligne sur la plateforme officielle de l'organisme.": { en: "Each certification can be verified online on the issuer's official platform.", es: "Cada certificación puede verificarse en línea en la plataforma oficial del organismo.", zh: "每项证书都可以在颁发机构的官方平台上在线验证。" },
   "Robotique et automatisme": { en: "Robotics and automation", es: "Robótica y automatización", zh: "机器人与自动化" },
@@ -147,7 +193,7 @@ const T = {
   "CERT_08 · ONUDC": { en: "CERT_08 · UNODC", es: "CERT_08 · UNODC", zh: "CERT_08 · UNODC" },
 
   // ---- Contact et pied de page ----
-  "06 // CONTACT": { en: "06 // CONTACT", es: "06 // CONTACTO", zh: "06 // 联系" },
+  "07 // CONTACT": { en: "07 // CONTACT", es: "07 // CONTACTO", zh: "07 // 联系" },
   "Construisons quelque chose qui bouge.": { en: "Let's build something that moves.", es: "Construyamos algo que se mueva.", zh: "一起打造会动的东西。" },
   "CV (PDF) ↗": { en: "Résumé (PDF) ↗", es: "CV (PDF) ↗", zh: "简历（PDF）↗" },
   "SYS.OK · tous les axes opérationnels": { en: "SYS.OK · all axes operational", es: "SYS.OK · todos los ejes operativos", zh: "SYS.OK · 所有轴运行正常" },

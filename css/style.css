@@ -960,3 +960,40 @@ html[lang="zh-Hans"] {
   --font-text: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Noto Sans SC', monospace;
 }
+
+
+/* ---------- Mise à jour avec le CV : expérience, compétences ---------- */
+.card__place { font-weight: 600; color: var(--soft) !important; }
+.terminal__list small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.terminal__list .led { flex: none; }
+.terminal__list + .terminal__cmd { margin-top: 28px; }
+.terminal__cmd--last { margin-bottom: 0; line-height: 1.6; }
+.btn--mail { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+@media (max-width: 700px) { .btn--mail { font-size: 14px; padding: 12px 18px; } }
+.terminal__list--2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+@media (min-width: 1101px) and (max-width: 1640px) {
+  .nav { flex-wrap: nowrap; }
+  .nav__logo img { height: 32px; }
+  .nav__links { flex-wrap: nowrap; gap: 14px; font-size: 12px; white-space: nowrap; }
+}
+@media (min-width: 1101px) and (max-width: 1380px) {
+  .nav { padding-left: 28px; padding-right: 28px; }
+  .nav__links { gap: 10px; font-size: 11px; }
+}
+@media (max-width: 700px) {
+  .hero__shade { background: linear-gradient(180deg, rgba(10, 15, 13, .82) 0%, rgba(10, 15, 13, .72) 65%, rgba(10, 15, 13, .15) 100%); }
+}
+/* Stages : une carte par ligne, avec la photo entière sur le côté */
+#experience .grid { grid-template-columns: 1fr; }
+#experience .card__body { justify-content: center; padding: 40px; }
+#experience .card__body p { max-width: 720px; }
+#experience .card h3 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; }
+.card--exp { display: flex; }
+.card--exp .card__body { flex: 1; min-width: 0; }
+.card__side { flex: 0 0 356px; aspect-ratio: 356 / 414; overflow: hidden; }
+.card__side img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 700px) {
+  #experience .card__body { padding: 24px; }
+  .card--exp { flex-direction: column; }
+  .card__side { flex: none; width: 100%; }
+}

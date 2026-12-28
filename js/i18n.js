@@ -48,7 +48,7 @@ const T = {
   "débutant": { en: "beginner", es: "principiante", zh: "初级" },
   "Chinois": { en: "Chinese", es: "Chino", zh: "中文" },
   "débutant, HSK 1": { en: "beginner, HSK 1", es: "principiante, HSK 1", zh: "初级，HSK 1" },
-  "Mobilité : permis de conduire": { en: "Mobility: driving licence", es: "Movilidad: permiso de conducir", zh: "出行：持有驾驶执照" },
+  "Mobilité : permis B": { en: "Mobility: category B driving licence", es: "Movilidad: permiso de conducir B", zh: "出行：持有B类驾驶执照" },
   "Hors ligne : robotique, football, coiffure homme, création de contenu": { en: "Offline: robotics, football, men's hairdressing, content creation", es: "Fuera de línea: robótica, fútbol, peluquería masculina, creación de contenido", zh: "离线时间：机器人、足球、男士理发、内容创作" },
   "> diagnostic --competences": { en: "> diagnostic --skills", es: "> diagnostico --competencias", zh: "> diagnostic --技能" },
   "> diagnostic --langues": { en: "> diagnostic --languages", es: "> diagnostico --idiomas", zh: "> diagnostic --语言" },
